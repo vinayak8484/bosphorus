@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Speisekarte - BOSPHORUS Döner & Grill Berlin</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f0b08;
+            color: #f5f0e8;
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 999;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 2rem;
+            background-color: rgba(15, 11, 8, 0);
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            background-color: rgba(15, 11, 8, 0.95);
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .nav-logo {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #D4381B;
+            letter-spacing: 2px;
+            cursor: pointer;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 3rem;
+            align-items: center;
+            list-style: none;
+        }
+
+        .nav-menu a {
+            color: #f5f0e8;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .nav-menu a:hover {
+            color: #D4381B;
+        }
+
+        .lang-toggle {
+            display: flex;
+            gap: 0.5rem;
+            background-color: rgba(212, 56, 27, 0.1);
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+        }
+
+        .lang-btn {
+            background: none;
+            border: none;
+            color: #f5f0e8;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 0.85rem;
+            padding: 0.3rem 0.6rem;
+            transition: all 0.3s ease;
+        }
+
+        .lang-btn.active {
+            color: #D4381B;
+            background-color: rgba(212, 56, 27, 0.3);
+            border-radius: 2px;
+        }
+
+        .cta-button {
+            background-color: #D4381B;
+            color: white;
+            padding: 0.7rem 1.5rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background-color 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .cta-button:hover {
+            background-color: #a83216;
+        }
+
+        /* Floating WhatsApp Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 60px;
+            height: 60px;
+            background-color: #25d366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            z-index: 998;
+            text-decoration: none;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+        }
+
+        @media (max-width: 768px) {
+            .whatsapp-float {
+                width: 50px;
+                height: 50px;
+                bottom: 1.5rem;
+                right: 1.5rem;
+                font-size: 1.5rem;
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 300px;
+            background: linear-gradient(135deg, rgba(15, 11, 8, 0.7), rgba(212, 56, 27, 0.3)), url('https://images.pexels.com/photos/2290071/pexels-photo-2290071.jpeg?auto=compress&cs=tinysrgb&w=1920&h=1080&fit=crop');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .hero-content h1 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: #D4381B;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+            letter-spacing: 3px;
+        }
+
+        /* Menu Section */
+        .menu-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .menu-title {
+            font-family: 'Oswald', sans-serif;
+            font-size: 2rem;
+            color: #D4381B;
+            margin-bottom: 3rem;
+            text-align: center;
+            letter-spacing: 2px;
+        }
+
+        .menu-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            justify-content: center;
+            border-bottom: 2px solid rgba(212, 56, 27, 0.3);
+            padding-bottom: 1.5rem;
+        }
+
+        .menu-tab {
+            background: none;
+            border: 2px solid #C9961C;
+            color: #f5f0e8;
+            padding: 0.8rem 1.5rem;
+            cursor: pointer;
+            font-family: 'Oswald', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            border-radius: 4px;
+        }
+
+        .menu-tab:hover {
+            background-color: rgba(212, 56, 27, 0.1);
+        }
+
+        .menu-tab.active {
+            background-color: #D4381B;
+            border-color: #D4381B;
+            color: white;
+        }
+
+        .menu-category {
+            display: none;
+        }
+
+        .menu-category.active {
+            display: block;
+        }
+
+        .menu-category h2 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.8rem;
+            color: #C9961C;
+            margin-bottom: 2rem;
+            letter-spacing: 1px;
+        }
+
+        .menu-item {
+            background-color: #1a1410;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid #D4381B;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .menu-item:hover {
+            box-shadow: 0 4px 15px rgba(212, 56, 27, 0.2);
+            transform: translateX(5px);
+        }
+
+        .menu-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.5rem;
+        }
+
+        .menu-item-name {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.2rem;
+            color: #C9961C;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .menu-item-price {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.3rem;
+            color: #D4381B;
+            font-weight: 700;
+        }
+
+        .menu-item-description {
+            color: #f5f0e8;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            font-weight: 300;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #0f0b08;
+            padding: 3rem 2rem;
+            border-top: 2px solid #D4381B;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h3 {
+            font-family: 'Oswald', sans-serif;
+            color: #D4381B;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a {
+            color: #f5f0e8;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .footer-section a:hover {
+            color: #C9961C;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(212, 56, 27, 0.2);
+            color: #f5f0e8;
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 1rem;
+            }
+
+            .nav-menu {
+                gap: 1rem;
+                font-size: 0.85rem;
+            }
+
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .menu-tabs {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .menu-tab {
+                width: 100%;
+                text-align: center;
+            }
+
+            .menu-item-header {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-logo" onclick="window.location.href='index.html'">BOSPHORUS</div>
+        <ul class="nav-menu">
+            <li><a href="index.html" data-i18n="nav_home">Home</a></li>
+            <li><a href="menu.html" data-i18n="nav_menu">Speisekarte</a></li>
+            <li><a href="contact.html" data-i18n="nav_contact">Kontakt</a></li>
+            <li>
+                <div class="lang-toggle">
+                    <button class="lang-btn active" id="btn-de" data-lang="de">DE</button>
+                    <button class="lang-btn" id="btn-en" data-lang="en">EN</button>
+                </div>
+            </li>
+            <li><a href="https://wa.me/491636414197?text=Ich%20möchte%20bestellen" class="cta-button" data-i18n="nav_whatsapp"><i class="fab fa-whatsapp"></i> <span data-i18n="nav_whatsapp_text">Bestellen</span></a></li>
+        </ul>
+    </nav>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/491636414197?text=Ich%20möchte%20bestellen" class="whatsapp-float" title="WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 data-i18n="menu_hero_title">Speisekarte</h1>
+        </div>
+    </section>
+
+    <!-- Menu Container -->
+    <div class="menu-container">
+        <h2 class="menu-title" data-i18n="menu_title">Unsere komplette Speisekarte</h2>
+
+        <!-- Tab Navigation -->
+        <div class="menu-tabs">
+            <button class="menu-tab active" data-category="doener" data-i18n="tab_doener">Döner</button>
+            <button class="menu-tab" data-category="specialities" data-i18n="tab_specialities">Spezialitäten</button>
+            <button class="menu-tab" data-category="sides" data-i18n="tab_sides">Beilagen</button>
+            <button class="menu-tab" data-category="drinks" data-i18n="tab_drinks">Getränke</button>
+        </div>
+
+        <!-- DÖNER Category -->
+        <div class="menu-category active" id="doener">
+            <h2 data-i18n="category_doener">Döner</h2>
+
+            <div class="menu-item">
+                <div class="menu-item-header">
+                    <span class="menu-item-name" data-i18n="doener1_name">Döner im Brot Rind/Lamm</span>
+                    <span class="menu-item-price">4,50 €</span>
+                </div>
+                <div class="menu-item-description" data-i18n="doener1_desc">Saftiges gegrilltes Rind- oder Lammfleisch mit frischem Salat, Tomaten, Zwiebeln und würziger Sauce</div>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-header">
+                    <span class="menu-item-name" data-i18n="doener2_name">Döner im Brot Hähnchen</span>
+                    <span class="menu-item-price">4,50 €</span>
+                </div>
+                <div class="menu-item-description" data-i18n="doener2_desc">Zartes Hähnchenfleisch mit frischem Salat, Tomaten, Zwiebeln und würziger Sauce</div>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-header">
+                    <span class="menu-item-name" data-i18n="doener3_name">Dürüm Rind/Lamm</span>
+                    <span class="menu-item-price">5,00 €</span>
+                </div>
+                <div class="menu-item-description" data-i18n="doener3_desc">Döner im Fladen mit Salat, Tomaten und würziger Sauce</div>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-header">
+                    <span class="menu-item-name" data-i18n="doener4_name">Dürüm Hähnchen</span>
+                    <span class="menu-item-price">5,00 €</span>
+                </div>
+                <div class="menu-item-description" data-i18n="doener4_desc">Hähnchen-Döner im Fladen mit Salat, Tomaten und würziger Sauce</div>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-header">
+                    <span class="menu-item-name" data-i18n="doener5_name">Döner Teller Rind/Lamm</span>
+                    <span class="menu-item-price">10,50 €</span>
+                </div>
+                <div class="menu-item-description" data-i18n="doener5_desc">Gegrilltes Rind- oder Lammfleisch mit Reis, Salat und Sauce</div>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-header">
+                    <span class="menu-item-name" data-i18n="doener6_name">Döner Teller Hähnchen</span>
+                    <span class="menu-item-price">10,00 €</span>
+                </div>
+                <div class="menu-item-description" data-i18n="doener6_desc">Zartes Hähnchenfleisch mit Reis, Salat und Sauce</div>
+            </div>
+        </div>
+
+        <!-- SPEZIALITÄTEN Category -->
+        <div class="menu-category" id="specialities">
+            <h2 data-i18n="category_specialities">Spezialitäten</h2>
+
+            <div class="menu-item">
+                <div class="menu-item-header">
+                    <span class="menu-item-name" data-i18n="spec1_name">Adana Spieß</span>
+                    <span class="menu-item-price">12,50 €</span>
+                </div>
+                <div class="menu-item-description" data-i18n="spec1_desc">3 Stück würzig gegrilltes Hackfleisch mit Reis, Salat und Gemüse</div>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-header">
+                    <span class="menu-item-name" data-i18n="spec2_name">Şiş Spieß</span>
+                    <span class="menu-item-price">13,00 €</span>
+                </div>
+                <div class="menu-item-description" data-i18n="spec2_desc">3 Stück gegrillte Fleischspieße mit Reis, Salat und Gemüse</div>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-header">
+                    <span class="menu-item-name" data-i18n="spec3_name">Tavuk Spieß</span>
+                    <span class="menu-item-price">11,50 €</span>
+                </div>
+                <div class="menu-item-description" data-i18n="spec3_desc">3 Stück gegrillte Hähnchen-Spieße mit Reis, Salat und Gemüse</div>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-header">
+                    <span class="menu-item-name" data-i18n="spec4_name">Iskender</span>
+                    <span class="menu-item-price">13,50 €</span>
+                </div>
+                <div class="menu-item-description" data-i18n="spec4_desc">Döner auf Brot mit Joghurt-Sauce und würziger Tomatensauce</div>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-header">
+                    <span class="menu-item-name" data-i18n="spec5_name">Lahmacun</span>
+                    <span class="menu-item-price">4,00 €</span>
+                </div>
+                <div class="menu-item-description" data-i18n="spec5_desc">Türkische Pizza mit würzigem Hackfleisch, Kräutern und frischen Zutaten</div>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-header">
+                    <span class="menu-item-name" data-i18n="spec6_name">Pide mit Käse</span>
+                    <span class="menu-item-price">7,50 €</span>
+                </div>
+                <div class="menu-item-description" data-i18n="spec6_desc">Türkisches Fladenbrot mit Schafskäse und Kräutern</div>
+            </div>
+        </div>
+
+        <!-- BEILAGEN Category -->
+        <div class="menu-category" id="sides">
+            <h2 data-i18n="category_sides">Beilagen</h2>
+
+            <div class="menu-item">
+                <div class="menu-item-header">
+                    <span class="menu-item-name" data-i18n="sides1_name">Pommes Frites</span>
+                    <span class="menu-item-price">3,00 €</span>
+                </div>
+                <div class="menu-item-description" data-i18n="sides1_desc">Knusprige goldgelbe Kartoffelpommes mit Salz</div>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-header">
+                    <span class="menu-item-name" data-i18n="sides2_name">Reis</span>
+                    <span class="menu-item-price">2,50 €</span>
+                </div>
+                <div class="menu-item-description" data-i18n="sides2_desc">Duftig gekochter weißer Reis mit leichter Würzung</div>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-header">
+                    <span class="menu-item-name" data-i18n="sides3_name">Frischer Salat</span>
+                    <span class="menu-item-price">4,00 €</span>
+                </div>
+                <div class="menu-item-description" data-i18n="sides3_desc">Gemischter Salat mit frischen Zutaten und Joghurt-Dressing</div>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-header">
+                    <span class="menu-item-name" data-i18n="sides4_name">Tzatziki</span>
+                    <span class="menu-item-price">2,50 €</span>
+                </div>
+                <div class="menu-item-description" data-i18n="sides4_desc">Cremige Joghurt-Gurken-Sauce</div>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-header">
+                    <span class="menu-item-name" data-i18n="sides5_name">Hummus</span>
+                    <span class="menu-item-price">3,50 €</span>
+                </div>
+                <div class="menu-item-description" data-i18n="sides5_desc">Cremiges Kichererbsen-Püree mit Olivenöl und Zitrone</div>
+            </div>
+        </div>
+
+        <!-- GETRÄNKE Category -->
+        <div class="menu-category" id="drinks">
+            <h2 data-i18n="category_drinks">Getränke</h2>
+
+            <div class="menu-item">
+                <div class="menu-item-header">
+                    <span class="menu-item-name" data-i18n="drinks1_name">Ayran</span>
+                    <span class="menu-item-price">2,00 €</span>
+                </div>
+                <div class="menu-item-description" data-i18n="drinks1_desc">Erfrischendes traditionelles türkisches Joghurt-Getränk</div>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-header">
+                    <span class="menu-item-name" data-i18n="drinks2_name">Türkischer Çay</span>
+                    <span class="menu-item-price">1,50 €</span>
+                </div>
+                <div class="menu-item-description" data-i18n="drinks2_desc">Aromatischer schwarzer Tee traditionell serviert</div>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-header">
+                    <span class="menu-item-name" data-i18n="drinks3_name">Softdrinks</span>
+                    <span class="menu-item-price">2,50 €</span>
+                </div>
+                <div class="menu-item-description" data-i18n="drinks3_desc">Coca-Cola, Fanta und weitere beliebte Getränke</div>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-item-header">
+                    <span class="menu-item-name" data-i18n="drinks4_name">Wasser</span>
+                    <span class="menu-item-price">1,50 €</span>
+                </div>
+                <div class="menu-item-description" data-i18n="drinks4_desc">Erfrischendes Mineralwasser</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>BOSPHORUS</h3>
+                <p style="color: #f5f0e8; font-size: 0.9rem;" data-i18n="footer_desc">Authentische türkische Küche seit 1998</p>
+            </div>
+            <div class="footer-section">
+                <h3 data-i18n="footer_links">Links</h3>
+                <ul>
+                    <li><a href="index.html" data-i18n="footer_link_home">Home</a></li>
+                    <li><a href="menu.html" data-i18n="footer_link_menu">Speisekarte</a></li>
+                    <li><a href="contact.html" data-i18n="footer_link_contact">Kontakt</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3 data-i18n="footer_contact">Kontakt</h3>
+                <p style="font-size: 0.9rem;">
+                    <i class="fas fa-map-marker-alt" style="color: #D4381B; margin-right: 0.5rem;"></i>
+                    Oranienstraße 44<br>
+                    10969 Berlin-Kreuzberg
+                </p>
+                <p style="margin-top: 0.5rem; font-size: 0.9rem;">
+                    <i class="fas fa-phone" style="color: #D4381B; margin-right: 0.5rem;"></i>
+                    +49 30 12345678
+                </p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p data-i18n="footer_copyright">Website erstellt von Vin. Alle Rechte vorbehalten.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Translation Object
+        const translations = {
+            de: {
+                nav_home: "Home",
+                nav_menu: "Speisekarte",
+                nav_contact: "Kontakt",
+                nav_whatsapp: "Bestellen",
+                nav_whatsapp_text: "Bestellen",
+                menu_hero_title: "Speisekarte",
+                menu_title: "Unsere komplette Speisekarte",
+                tab_doener: "Döner",
+                tab_specialities: "Spezialitäten",
+                tab_sides: "Beilagen",
+                tab_drinks: "Getränke",
+                category_doener: "Döner",
+                doener1_name: "Döner im Brot Rind/Lamm",
+                doener1_desc: "Saftiges gegrilltes Rind- oder Lammfleisch mit frischem Salat, Tomaten, Zwiebeln und würziger Sauce",
+                doener2_name: "Döner im Brot Hähnchen",
+                doener2_desc: "Zartes Hähnchenfleisch mit frischem Salat, Tomaten, Zwiebeln und würziger Sauce",
+                doener3_name: "Dürüm Rind/Lamm",
+                doener3_desc: "Döner im Fladen mit Salat, Tomaten und würziger Sauce",
+                doener4_name: "Dürüm Hähnchen",
+                doener4_desc: "Hähnchen-Döner im Fladen mit Salat, Tomaten und würziger Sauce",
+                doener5_name: "Döner Teller Rind/Lamm",
+                doener5_desc: "Gegrilltes Rind- oder Lammfleisch mit Reis, Salat und Sauce",
+                doener6_name: "Döner Teller Hähnchen",
+                doener6_desc: "Zartes Hähnchenfleisch mit Reis, Salat und Sauce",
+                category_specialities: "Spezialitäten",
+                spec1_name: "Adana Spieß",
+                spec1_desc: "3 Stück würzig gegrilltes Hackfleisch mit Reis, Salat und Gemüse",
+                spec2_name: "Şiş Spieß",
+                spec2_desc: "3 Stück gegrillte Fleischspieße mit Reis, Salat und Gemüse",
+                spec3_name: "Tavuk Spieß",
+                spec3_desc: "3 Stück gegrillte Hähnchen-Spieße mit Reis, Salat und Gemüse",
+                spec4_name: "Iskender",
+                spec4_desc: "Döner auf Brot mit Joghurt-Sauce und würziger Tomatensauce",
+                spec5_name: "Lahmacun",
+                spec5_desc: "Türkische Pizza mit würzigem Hackfleisch, Kräutern und frischen Zutaten",
+                spec6_name: "Pide mit Käse",
+                spec6_desc: "Türkisches Fladenbrot mit Schafskäse und Kräutern",
+                category_sides: "Beilagen",
+                sides1_name: "Pommes Frites",
+                sides1_desc: "Knusprige goldgelbe Kartoffelpommes mit Salz",
+                sides2_name: "Reis",
+                sides2_desc: "Duftig gekochter weißer Reis mit leichter Würzung",
+                sides3_name: "Frischer Salat",
+                sides3_desc: "Gemischter Salat mit frischen Zutaten und Joghurt-Dressing",
+                sides4_name: "Tzatziki",
+                sides4_desc: "Cremige Joghurt-Gurken-Sauce",
+                sides5_name: "Hummus",
+                sides5_desc: "Cremiges Kichererbsen-Püree mit Olivenöl und Zitrone",
+                category_drinks: "Getränke",
+                drinks1_name: "Ayran",
+                drinks1_desc: "Erfrischendes traditionelles türkisches Joghurt-Getränk",
+                drinks2_name: "Türkischer Çay",
+                drinks2_desc: "Aromatischer schwarzer Tee traditionell serviert",
+                drinks3_name: "Softdrinks",
+                drinks3_desc: "Coca-Cola, Fanta und weitere beliebte Getränke",
+                drinks4_name: "Wasser",
+                drinks4_desc: "Erfrischendes Mineralwasser",
+                footer_desc: "Authentische türkische Küche seit 1998",
+                footer_links: "Links",
+                footer_link_home: "Home",
+                footer_link_menu: "Speisekarte",
+                footer_link_contact: "Kontakt",
+                footer_contact: "Kontakt",
+                footer_copyright: "Website erstellt von Vin. Alle Rechte vorbehalten."
+            },
+            en: {
+                nav_home: "Home",
+                nav_menu: "Menu",
+                nav_contact: "Contact",
+                nav_whatsapp: "Order",
+                nav_whatsapp_text: "Order",
+                menu_hero_title: "Menu",
+                menu_title: "Our Complete Menu",
+                tab_doener: "Döner",
+                tab_specialities: "Specialties",
+                tab_sides: "Sides",
+                tab_drinks: "Drinks",
+                category_doener: "Döner",
+                doener1_name: "Döner in Bread Beef/Lamb",
+                doener1_desc: "Juicy grilled beef or lamb with fresh salad, tomatoes, onions and spicy sauce",
+                doener2_name: "Döner in Bread Chicken",
+                doener2_desc: "Tender chicken with fresh salad, tomatoes, onions and spicy sauce",
+                doener3_name: "Dürüm Beef/Lamb",
+                doener3_desc: "Döner in flatbread with salad, tomatoes and spicy sauce",
+                doener4_name: "Dürüm Chicken",
+                doener4_desc: "Chicken döner in flatbread with salad, tomatoes and spicy sauce",
+                doener5_name: "Döner Plate Beef/Lamb",
+                doener5_desc: "Grilled beef or lamb with rice, salad and sauce",
+                doener6_name: "Döner Plate Chicken",
+                doener6_desc: "Tender chicken with rice, salad and sauce",
+                category_specialities: "Specialties",
+                spec1_name: "Adana Skewer",
+                spec1_desc: "3 pieces spicy grilled minced meat with rice, salad and vegetables",
+                spec2_name: "Şiş Skewer",
+                spec2_desc: "3 pieces grilled meat skewers with rice, salad and vegetables",
+                spec3_name: "Tavuk Skewer",
+                spec3_desc: "3 pieces grilled chicken skewers with rice, salad and vegetables",
+                spec4_name: "Iskender",
+                spec4_desc: "Döner on bread with yogurt sauce and spicy tomato sauce",
+                spec5_name: "Lahmacun",
+                spec5_desc: "Turkish pizza with spicy minced meat, herbs and fresh ingredients",
+                spec6_name: "Pide with Cheese",
+                spec6_desc: "Turkish flatbread with feta cheese and herbs",
+                category_sides: "Sides",
+                sides1_name: "French Fries",
+                sides1_desc: "Crispy golden french fries with salt",
+                sides2_name: "Rice",
+                sides2_desc: "Fluffy cooked white rice with light seasoning",
+                sides3_name: "Fresh Salad",
+                sides3_desc: "Mixed salad with fresh ingredients and yogurt dressing",
+                sides4_name: "Tzatziki",
+                sides4_desc: "Creamy yogurt cucumber sauce",
+                sides5_name: "Hummus",
+                sides5_desc: "Creamy chickpea puree with olive oil and lemon",
+                category_drinks: "Drinks",
+                drinks1_name: "Ayran",
+                drinks1_desc: "Refreshing traditional Turkish yogurt drink",
+                drinks2_name: "Turkish Çay",
+                drinks2_desc: "Aromatic black tea served traditionally",
+                drinks3_name: "Soft Drinks",
+                drinks3_desc: "Coca-Cola, Fanta and other popular beverages",
+                drinks4_name: "Water",
+                drinks4_desc: "Refreshing mineral water",
+                footer_desc: "Authentic Turkish cuisine since 1998",
+                footer_links: "Links",
+                footer_link_home: "Home",
+                footer_link_menu: "Menu",
+                footer_link_contact: "Contact",
+                footer_contact: "Contact",
+                footer_copyright: "Website created by Vin. All rights reserved."
+            }
+        };
+
+        let currentLang = 'de';
+
+        // Set Language Function
+        function setLang(lang) {
+            currentLang = lang;
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.dataset.i18n;
+                if (translations[lang] && translations[lang][key]) {
+                    el.innerHTML = translations[lang][key];
+                }
+            });
+            document.getElementById('btn-de').classList.toggle('active', lang === 'de');
+            document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+            localStorage.setItem('bosphorus-lang', lang);
+        }
+
+        // Language Toggle Event Listeners
+        document.getElementById('btn-de').addEventListener('click', () => setLang('de'));
+        document.getElementById('btn-en').addEventListener('click', () => setLang('en'));
+
+        // Load saved language preference
+        const savedLang = localStorage.getItem('bosphorus-lang') || 'de';
+        setLang(savedLang);
+
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Menu Tab Switching
+        const tabs = document.querySelectorAll('.menu-tab');
+        const categories = document.querySelectorAll('.menu-category');
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Remove active class from all tabs
+                tabs.forEach(t => t.classList.remove('active'));
+                // Add active class to clicked tab
+                tab.classList.add('active');
+
+                // Hide all categories
+                categories.forEach(cat => cat.classList.remove('active'));
+                // Show selected category
+                const categoryId = tab.getAttribute('data-category');
+                document.getElementById(categoryId).classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>

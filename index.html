@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BOSPHORUS - Döner & Grill Berlin Kreuzberg</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f0b08;
+            color: #f5f0e8;
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 999;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 2rem;
+            background-color: rgba(15, 11, 8, 0);
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            background-color: rgba(15, 11, 8, 0.95);
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .nav-logo {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #D4381B;
+            letter-spacing: 2px;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 3rem;
+            align-items: center;
+            list-style: none;
+        }
+
+        .nav-menu a {
+            color: #f5f0e8;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .nav-menu a:hover {
+            color: #D4381B;
+        }
+
+        .lang-toggle {
+            display: flex;
+            gap: 0.5rem;
+            background-color: rgba(212, 56, 27, 0.1);
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+        }
+
+        .lang-btn {
+            background: none;
+            border: none;
+            color: #f5f0e8;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 0.85rem;
+            padding: 0.3rem 0.6rem;
+            transition: all 0.3s ease;
+        }
+
+        .lang-btn.active {
+            color: #D4381B;
+            background-color: rgba(212, 56, 27, 0.3);
+            border-radius: 2px;
+        }
+
+        .cta-button {
+            background-color: #D4381B;
+            color: white;
+            padding: 0.7rem 1.5rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background-color 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .cta-button:hover {
+            background-color: #a83216;
+        }
+
+        /* Floating WhatsApp Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 60px;
+            height: 60px;
+            background-color: #25d366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            z-index: 998;
+            text-decoration: none;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+        }
+
+        @media (max-width: 768px) {
+            .whatsapp-float {
+                width: 50px;
+                height: 50px;
+                bottom: 1.5rem;
+                right: 1.5rem;
+                font-size: 1.5rem;
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(135deg, rgba(15, 11, 8, 0.7), rgba(212, 56, 27, 0.3)), url('https://images.pexels.com/photos/2290071/pexels-photo-2290071.jpeg?auto=compress&cs=tinysrgb&w=1920&h=1080&fit=crop');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .hero-content h1 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 4rem;
+            font-weight: 700;
+            color: #D4381B;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+            letter-spacing: 3px;
+        }
+
+        .hero-content p {
+            font-size: 1.5rem;
+            color: #C9961C;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.8);
+            font-weight: 300;
+        }
+
+        .hero-ctas {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .hero-ctas a, .hero-ctas button {
+            font-size: 1rem;
+            padding: 1rem 2rem;
+        }
+
+        .cta-secondary {
+            background-color: transparent;
+            color: #f5f0e8;
+            border: 2px solid #C9961C;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .cta-secondary:hover {
+            background-color: #C9961C;
+            color: #0f0b08;
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            .hero-content p {
+                font-size: 1rem;
+            }
+        }
+
+        /* Info Strip */
+        .info-strip {
+            background-color: #1a1410;
+            padding: 3rem 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .info-item {
+            padding: 2rem;
+            border-left: 3px solid #D4381B;
+        }
+
+        .info-item:first-child {
+            border-left: none;
+            border-top: 3px solid #D4381B;
+        }
+
+        .info-item h3 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.3rem;
+            color: #C9961C;
+            margin-bottom: 0.5rem;
+        }
+
+        .info-item p {
+            color: #f5f0e8;
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 768px) {
+            .info-strip {
+                grid-template-columns: 1fr;
+            }
+            .info-item {
+                border-left: none;
+                border-top: 3px solid #D4381B;
+            }
+        }
+
+        /* About Section */
+        .about {
+            padding: 5rem 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .about-image {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(212, 56, 27, 0.2);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .about-text h2 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 2.5rem;
+            color: #D4381B;
+            margin-bottom: 1.5rem;
+            letter-spacing: 2px;
+        }
+
+        .about-text p {
+            color: #f5f0e8;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        @media (max-width: 768px) {
+            .about {
+                grid-template-columns: 1fr;
+            }
+            .about-text h2 {
+                font-size: 1.8rem;
+            }
+        }
+
+        /* Featured Dishes Section */
+        .featured-dishes {
+            padding: 5rem 2rem;
+            background-color: #1a1410;
+        }
+
+        .section-title {
+            font-family: 'Oswald', sans-serif;
+            font-size: 2.5rem;
+            color: #D4381B;
+            text-align: center;
+            margin-bottom: 3rem;
+            letter-spacing: 2px;
+        }
+
+        .dishes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .dish-card {
+            background-color: #0f0b08;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .dish-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 25px rgba(212, 56, 27, 0.3);
+        }
+
+        .dish-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .dish-content {
+            padding: 1.5rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .dish-name {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.2rem;
+            color: #C9961C;
+            margin-bottom: 0.5rem;
+        }
+
+        .dish-desc {
+            color: #f5f0e8;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            flex: 1;
+        }
+
+        .dish-price {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.5rem;
+            color: #D4381B;
+            font-weight: 700;
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            padding: 5rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background-color: #1a1410;
+            padding: 2rem;
+            border-radius: 8px;
+            border-left: 4px solid #D4381B;
+            transition: all 0.3s ease;
+        }
+
+        .testimonial-card:hover {
+            box-shadow: 0 4px 15px rgba(212, 56, 27, 0.2);
+        }
+
+        .stars {
+            color: #C9961C;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .testimonial-text {
+            color: #f5f0e8;
+            margin-bottom: 1rem;
+            line-height: 1.7;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            color: #C9961C;
+            font-weight: 500;
+        }
+
+        /* CTA Banner */
+        .cta-banner {
+            background-color: #1a1410;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .cta-banner h2 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 2.5rem;
+            color: #D4381B;
+            margin-bottom: 2rem;
+            letter-spacing: 2px;
+        }
+
+        .cta-banner .cta-button {
+            font-size: 1.1rem;
+            padding: 1rem 2.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #0f0b08;
+            padding: 3rem 2rem;
+            border-top: 2px solid #D4381B;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h3 {
+            font-family: 'Oswald', sans-serif;
+            color: #D4381B;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a {
+            color: #f5f0e8;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .footer-section a:hover {
+            color: #C9961C;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(212, 56, 27, 0.2);
+            color: #f5f0e8;
+            font-size: 0.85rem;
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 1rem;
+            }
+
+            .nav-menu {
+                gap: 1rem;
+                font-size: 0.85rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .cta-banner h2 {
+                font-size: 1.8rem;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    
+    /* Floating Reviews Marquee */
+    .marquee-section { padding: 70px 0 80px; background: #0f0b08; overflow: hidden; }
+    .marquee-section .m-title-wrap { text-align: center; margin-bottom: 48px; padding: 0 20px; }
+    .marquee-section .m-title-wrap h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); color: #C9961C; margin: 0 0 8px; }
+    .marquee-section .m-title-wrap p { color: #f5f0e8; opacity: 0.6; font-size: 0.95rem; margin: 0; }
+    .marquee-wrapper { overflow: hidden; mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%); -webkit-mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%); }
+    .marquee-track { display: flex; gap: 20px; width: max-content; animation: marqueeScroll 40s linear infinite; padding: 4px 10px 10px; }
+    .marquee-track:hover { animation-play-state: paused; }
+    .m-card { flex: 0 0 300px; background: rgba(255,255,255,0.04); border: 1px solid rgba(201,150,28,0.2); border-radius: 14px; padding: 26px 24px; transition: transform 0.25s ease, box-shadow 0.25s ease; }
+    .m-card:hover { transform: translateY(-4px); box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+    .m-stars { color: #C9961C; font-size: 1.05rem; letter-spacing: 2px; margin-bottom: 12px; }
+    .m-text { color: #f5f0e8; font-size: 0.92rem; line-height: 1.6; font-style: italic; margin-bottom: 16px; }
+    .m-author { color: #f5f0e8; opacity: 0.55; font-size: 0.82rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+    @keyframes marqueeScroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-logo">BOSPHORUS</div>
+        <ul class="nav-menu">
+            <li><a href="#home" data-i18n="nav_home">Home</a></li>
+            <li><a href="menu.html" data-i18n="nav_menu">Speisekarte</a></li>
+            <li><a href="contact.html" data-i18n="nav_contact">Kontakt</a></li>
+            <li>
+                <div class="lang-toggle">
+                    <button class="lang-btn active" id="btn-de" data-lang="de">DE</button>
+                    <button class="lang-btn" id="btn-en" data-lang="en">EN</button>
+                </div>
+            </li>
+            <li><a href="https://wa.me/491636414197?text=Hallo%20BOSPHORUS" class="cta-button" data-i18n="nav_whatsapp"><i class="fab fa-whatsapp"></i> <span data-i18n="nav_whatsapp_text">Reservieren</span></a></li>
+        </ul>
+    </nav>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/491636414197?text=Hallo%20BOSPHORUS" class="whatsapp-float" title="WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1 data-i18n="hero_title">BOSPHORUS</h1>
+            <p data-i18n="hero_tagline">Wo Istanbuls Seele auf Berlins Straßen trifft</p>
+            <div class="hero-ctas">
+                <a href="menu.html" class="cta-button" data-i18n="hero_cta1">Speisekarte</a>
+                <a href="https://wa.me/491636414197?text=Ich%20möchte%20einen%20Tisch%20reservieren" class="cta-button cta-secondary" data-i18n="hero_cta2">Tisch reservieren</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Info Strip -->
+    <section class="info-strip">
+        <div class="info-item">
+            <h3><i class="fas fa-fire" style="color: #D4381B; margin-right: 0.5rem;"></i> <span data-i18n="info1_title">Frisch am Spieß</span></h3>
+            <p data-i18n="info1_desc">Täglich gegrilltes Fleisch</p>
+        </div>
+        <div class="info-item">
+            <h3><i class="fas fa-crown" style="color: #C9961C; margin-right: 0.5rem;"></i> <span data-i18n="info2_title">Seit 1998</span></h3>
+            <p data-i18n="info2_desc">Tradition und Qualität</p>
+        </div>
+        <div class="info-item">
+            <h3><i class="fas fa-star" style="color: #D4381B; margin-right: 0.5rem;"></i> <span data-i18n="info3_title">Kreuzbergs Nr. 1</span></h3>
+            <p data-i18n="info3_desc">Beliebtestes Dönerhaus</p>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about">
+        <div class="about-image reveal">
+            <img src="https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=1920&h=1080&fit=crop" alt="BOSPHORUS Restaurant">
+        </div>
+        <div class="about-text reveal">
+            <h2 data-i18n="about_title">Unsere Geschichte</h2>
+            <p data-i18n="about_text1">BOSPHORUS ist mehr als nur ein Restaurant. Seit 1998 bringen wir die authentische Geschmack Istanbuls direkt zu dir nach Kreuzberg. Jedes Gericht wird mit Leidenschaft und den besten Zutaten zubereitet.</p>
+            <p data-i18n="about_text2">Unser Team besteht aus Spezialisten mit über 20 Jahren Erfahrung in der türkischen Küche. Wir verwenden nur hochwertige Fleisch- und Zutaten, die täglich frisch geliefert werden.</p>
+            <p data-i18n="about_text3">Komm vorbei und erlebe die Wärme Istanbuls in der Herzen Berlins. BOSPHORUS ist dein neuer Lieblingplatz.</p>
+        </div>
+    </section>
+
+    <!-- Featured Dishes Section -->
+    <section class="featured-dishes">
+        <h2 class="section-title reveal" data-i18n="dishes_title">Unsere Spezialitäten</h2>
+        <div class="dishes-grid">
+            <div class="dish-card reveal">
+                <img src="https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=1920&h=1080&fit=crop" alt="Döner im Brot" class="dish-image">
+                <div class="dish-content">
+                    <div class="dish-name" data-i18n="dish1_name">Döner im Brot</div>
+                    <div class="dish-desc" data-i18n="dish1_desc">Saftiges Rind oder Lamm, frischem Salat und würziger Sauce</div>
+                    <div class="dish-price">4,50 €</div>
+                </div>
+            </div>
+
+            <div class="dish-card reveal">
+                <img src="https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=1920&h=1080&fit=crop" alt="Adana Spieß" class="dish-image">
+                <div class="dish-content">
+                    <div class="dish-name" data-i18n="dish2_name">Adana Spieß</div>
+                    <div class="dish-desc" data-i18n="dish2_desc">3 Stück gegrilltes Hackfleisch mit Reis und Gemüse</div>
+                    <div class="dish-price">12,50 €</div>
+                </div>
+            </div>
+
+            <div class="dish-card reveal">
+                <img src="https://images.pexels.com/photos/2290071/pexels-photo-2290071.jpeg?auto=compress&cs=tinysrgb&w=1920&h=1080&fit=crop" alt="Lahmacun" class="dish-image">
+                <div class="dish-content">
+                    <div class="dish-name" data-i18n="dish3_name">Lahmacun</div>
+                    <div class="dish-desc" data-i18n="dish3_desc">Türkische Pizza mit Hackfleisch und Kräutern</div>
+                    <div class="dish-price">4,00 €</div>
+                </div>
+            </div>
+
+            <div class="dish-card reveal">
+                <img src="https://images.pexels.com/photos/2290071/pexels-photo-2290071.jpeg?auto=compress&cs=tinysrgb&w=1920&h=1080&fit=crop" alt="Iskender" class="dish-image">
+                <div class="dish-content">
+                    <div class="dish-name" data-i18n="dish4_name">Iskender</div>
+                    <div class="dish-desc" data-i18n="dish4_desc">Döner auf Brot mit Joghurt und Tomatensauce</div>
+                    <div class="dish-price">13,50 €</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Floating Reviews Marquee -->
+    <section class="marquee-section">
+        <div class="m-title-wrap"><h2>Was unsere G&#228;ste sagen</h2><p>Authentische Stimmen &#8211; echter Genuss</p></div>
+        <div class="marquee-wrapper"><div class="marquee-track">
+            <div class="m-card"><div class="m-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="m-text">Ich war schon in Istanbul - Bosphorus kommt dem am naechsten.</p><p class="m-author">&mdash; Michael B.</p></div>
+            <div class="m-card"><div class="m-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="m-text">Das Lamm war zart und perfekt gewuerzt. Absolut empfehlenswert!</p><p class="m-author">&mdash; Fatima A.</p></div>
+            <div class="m-card"><div class="m-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="m-text">Endlich ein tuerkisches Restaurant, das authentisch und chic ist.</p><p class="m-author">&mdash; Nico P.</p></div>
+            <div class="m-card"><div class="m-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="m-text">Die Mezze-Auswahl ist fantastisch. Ich bestelle immer zu viel!</p><p class="m-author">&mdash; Jana K.</p></div>
+            <div class="m-card"><div class="m-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="m-text">Atemberaubende Atmosphaere und unglaublich leckeres Essen.</p><p class="m-author">&mdash; Robert V.</p></div>
+            <div class="m-card"><div class="m-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="m-text">Mein Lieblingsrestaurant seit Jahren. Immer wieder gern!</p><p class="m-author">&mdash; Ayse D.</p></div>
+            <div class="m-card"><div class="m-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="m-text">Ich war schon in Istanbul - Bosphorus kommt dem am naechsten.</p><p class="m-author">&mdash; Michael B.</p></div>
+            <div class="m-card"><div class="m-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="m-text">Das Lamm war zart und perfekt gewuerzt. Absolut empfehlenswert!</p><p class="m-author">&mdash; Fatima A.</p></div>
+            <div class="m-card"><div class="m-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="m-text">Endlich ein tuerkisches Restaurant, das authentisch und chic ist.</p><p class="m-author">&mdash; Nico P.</p></div>
+            <div class="m-card"><div class="m-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="m-text">Die Mezze-Auswahl ist fantastisch. Ich bestelle immer zu viel!</p><p class="m-author">&mdash; Jana K.</p></div>
+            <div class="m-card"><div class="m-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="m-text">Atemberaubende Atmosphaere und unglaublich leckeres Essen.</p><p class="m-author">&mdash; Robert V.</p></div>
+            <div class="m-card"><div class="m-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="m-text">Mein Lieblingsrestaurant seit Jahren. Immer wieder gern!</p><p class="m-author">&mdash; Ayse D.</p></div>
+        </div></div>
+    </section>
+
+
+    <!-- CTA Banner -->
+    <section class="cta-banner">
+        <h2 data-i18n="cta_title">Komm vorbei!</h2>
+        <a href="https://wa.me/491636414197?text=Ich%20möchte%20einen%20Tisch%20reservieren" class="cta-button">
+            <i class="fab fa-whatsapp"></i> <span data-i18n="cta_button">Jetzt reservieren</span>
+        </a>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>BOSPHORUS</h3>
+                <p style="color: #f5f0e8; font-size: 0.9rem;" data-i18n="footer_desc">Authentische türkische Küche seit 1998</p>
+            </div>
+            <div class="footer-section">
+                <h3 data-i18n="footer_links">Links</h3>
+                <ul>
+                    <li><a href="#home" data-i18n="footer_link_home">Home</a></li>
+                    <li><a href="menu.html" data-i18n="footer_link_menu">Speisekarte</a></li>
+                    <li><a href="contact.html" data-i18n="footer_link_contact">Kontakt</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3 data-i18n="footer_contact">Kontakt</h3>
+                <p style="font-size: 0.9rem;">
+                    <i class="fas fa-map-marker-alt" style="color: #D4381B; margin-right: 0.5rem;"></i>
+                    Oranienstraße 44<br>
+                    10969 Berlin-Kreuzberg
+                </p>
+                <p style="margin-top: 0.5rem; font-size: 0.9rem;">
+                    <i class="fas fa-phone" style="color: #D4381B; margin-right: 0.5rem;"></i>
+                    +49 30 12345678
+                </p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p data-i18n="footer_copyright">Website erstellt von Vin. Alle Rechte vorbehalten.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Translation Object
+        const translations = {
+            de: {
+                nav_home: "Home",
+                nav_menu: "Speisekarte",
+                nav_contact: "Kontakt",
+                nav_whatsapp: "Reservieren",
+                nav_whatsapp_text: "Reservieren",
+                hero_title: "BOSPHORUS",
+                hero_tagline: "Wo Istanbuls Seele auf Berlins Straßen trifft",
+                hero_cta1: "Speisekarte",
+                hero_cta2: "Tisch reservieren",
+                info1_title: "Frisch am Spieß",
+                info1_desc: "Täglich gegrilltes Fleisch",
+                info2_title: "Seit 1998",
+                info2_desc: "Tradition und Qualität",
+                info3_title: "Kreuzbergs Nr. 1",
+                info3_desc: "Beliebtestes Dönerhaus",
+                about_title: "Unsere Geschichte",
+                about_text1: "BOSPHORUS ist mehr als nur ein Restaurant. Seit 1998 bringen wir die authentische Geschmack Istanbuls direkt zu dir nach Kreuzberg. Jedes Gericht wird mit Leidenschaft und den besten Zutaten zubereitet.",
+                about_text2: "Unser Team besteht aus Spezialisten mit über 20 Jahren Erfahrung in der türkischen Küche. Wir verwenden nur hochwertige Fleisch- und Zutaten, die täglich frisch geliefert werden.",
+                about_text3: "Komm vorbei und erlebe die Wärme Istanbuls in der Herzen Berlins. BOSPHORUS ist dein neuer Lieblingplatz.",
+                dishes_title: "Unsere Spezialitäten",
+                dish1_name: "Döner im Brot",
+                dish1_desc: "Saftiges Rind oder Lamm, frischem Salat und würziger Sauce",
+                dish2_name: "Adana Spieß",
+                dish2_desc: "3 Stück gegrilltes Hackfleisch mit Reis und Gemüse",
+                dish3_name: "Lahmacun",
+                dish3_desc: "Türkische Pizza mit Hackfleisch und Kräutern",
+                dish4_name: "Iskender",
+                dish4_desc: "Döner auf Brot mit Joghurt und Tomatensauce",
+                testimonials_title: "Was unsere Gäste sagen",
+                testimonial1_text: "Der beste Döner in ganz Berlin!",
+                testimonial2_text: "Seit Jahren mein Stammlokal. Jeden Sonntag hier!",
+                testimonial3_text: "Authentischer geht's nicht. Absolut empfehlenswert!",
+                cta_title: "Komm vorbei!",
+                cta_button: "Jetzt reservieren",
+                footer_desc: "Authentische türkische Küche seit 1998",
+                footer_links: "Links",
+                footer_link_home: "Home",
+                footer_link_menu: "Speisekarte",
+                footer_link_contact: "Kontakt",
+                footer_contact: "Kontakt",
+                footer_copyright: "Website erstellt von Vin. Alle Rechte vorbehalten."
+            },
+            en: {
+                nav_home: "Home",
+                nav_menu: "Menu",
+                nav_contact: "Contact",
+                nav_whatsapp: "Book",
+                nav_whatsapp_text: "Book",
+                hero_title: "BOSPHORUS",
+                hero_tagline: "Where Istanbul's soul meets Berlin's streets",
+                hero_cta1: "Menu",
+                hero_cta2: "Reserve Table",
+                info1_title: "Fresh from the Spit",
+                info1_desc: "Fresh grilled meat daily",
+                info2_title: "Since 1998",
+                info2_desc: "Tradition and quality",
+                info3_title: "Kreuzberg No. 1",
+                info3_desc: "Most beloved döner house",
+                about_title: "Our Story",
+                about_text1: "BOSPHORUS is more than just a restaurant. Since 1998, we bring the authentic flavors of Istanbul directly to you in Kreuzberg. Every dish is prepared with passion and the finest ingredients.",
+                about_text2: "Our team consists of specialists with over 20 years of experience in Turkish cuisine. We use only high-quality meat and ingredients, delivered fresh daily.",
+                about_text3: "Come visit us and experience the warmth of Istanbul in the heart of Berlin. BOSPHORUS is your new favorite place.",
+                dishes_title: "Our Specialties",
+                dish1_name: "Döner in Bread",
+                dish1_desc: "Juicy beef or lamb with fresh salad and spicy sauce",
+                dish2_name: "Adana Skewer",
+                dish2_desc: "3 pieces grilled minced meat with rice and vegetables",
+                dish3_name: "Lahmacun",
+                dish3_desc: "Turkish pizza with minced meat and herbs",
+                dish4_name: "Iskender",
+                dish4_desc: "Döner on bread with yogurt and tomato sauce",
+                testimonials_title: "What Our Guests Say",
+                testimonial1_text: "The best döner in all of Berlin!",
+                testimonial2_text: "My go-to place for years. Every Sunday here!",
+                testimonial3_text: "Couldn't be more authentic. Highly recommended!",
+                cta_title: "Come Visit Us!",
+                cta_button: "Book Now",
+                footer_desc: "Authentic Turkish cuisine since 1998",
+                footer_links: "Links",
+                footer_link_home: "Home",
+                footer_link_menu: "Menu",
+                footer_link_contact: "Contact",
+                footer_contact: "Contact",
+                footer_copyright: "Website created by Vin. All rights reserved."
+            }
+        };
+
+        let currentLang = 'de';
+
+        // Set Language Function
+        function setLang(lang) {
+            currentLang = lang;
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.dataset.i18n;
+                if (translations[lang] && translations[lang][key]) {
+                    el.innerHTML = translations[lang][key];
+                }
+            });
+            document.getElementById('btn-de').classList.toggle('active', lang === 'de');
+            document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+            localStorage.setItem('bosphorus-lang', lang);
+        }
+
+        // Language Toggle Event Listeners
+        document.getElementById('btn-de').addEventListener('click', () => setLang('de'));
+        document.getElementById('btn-en').addEventListener('click', () => setLang('en'));
+
+        // Load saved language preference
+        const savedLang = localStorage.getItem('bosphorus-lang') || 'de';
+        setLang(savedLang);
+
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Scroll Reveal Animation
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
